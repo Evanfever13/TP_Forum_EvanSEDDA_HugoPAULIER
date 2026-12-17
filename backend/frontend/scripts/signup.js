@@ -9,12 +9,10 @@ function registerUser() {
     }
  
     const chef = {
-        id_users: 1,
         name: name,
         email: email,
         password: password,
-        date_creation: Math.floor(Date.now() / 1000),
-        id_role: "1"
+        id_roles: 2
     };
  
     fetch("/api/users", {

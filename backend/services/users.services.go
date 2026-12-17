@@ -15,7 +15,7 @@ func InitUsersService(usersRepository *repositories.UsersRepository) *UsersServi
 }
 
 func (s *UsersService) Create(users models.Users) (int, error) {
-	if users.Name == "" || users.Email == "" || users.Password == "" || users.DateCreation.IsZero() {
+	if users.Name == "" || users.Email == "" || users.Password == "" {
 		return -1, fmt.Errorf(" Erreur ajout utilisateur - Données manquantes ou invalides")
 	}
 
