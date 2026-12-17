@@ -6,6 +6,8 @@ import (
 	"YaskBackend/models"
 	"YaskBackend/services"
 	"encoding/json"
+	"errors"
+	"log"
 	"net/http"
 )
 
@@ -27,7 +29,12 @@ func (c *AuthControllers) Login(w http.ResponseWriter, r *http.Request) {
 
 	response, err := c.service.Login(data)
 	if err != nil {
-		helper.WriteError(w, http.StatusBadRequest, "Identifiants invalides")
+		if errors.Is(err, services.ErrInvalidCredentials) {
+			helper.WriteError(w, http.StatusUnauthorized, "Identifiants invalides")
+			return
+		}
+		log.Printf("Controller (auth.login): %v", err)
+		helper.WriteError(w, http.StatusInternalServerError, "Erreur de connexion")
 		return
 	}
 

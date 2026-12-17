@@ -38,6 +38,8 @@ func InitApp() *App {
 	rolesService := services.InitRolesService(rolesRepository)
 
 	usersController := controllers.InitUsersController(usersService)
+	authService := services.InitAuthService(usersRepository)
+	authController := controllers.AuthProductController(authService)
 	postsController := controllers.InitPostsController(postsService)
 	votesController := controllers.InitVotesController(votesService)
 	threadsController := controllers.InitThreadsController(threadsService)
@@ -46,6 +48,7 @@ func InitApp() *App {
 	router := mux.NewRouter().PathPrefix("/api").Subrouter()
 
 	routers.RegisterUsersRoutes(router, usersController)
+	routers.AuthProductRoutes(router, authController)
 	routers.RegisterPostsRoutes(router, postsController)
 	routers.RegisterVotesRoutes(router, votesController)
 	routers.RegisterThreadsRoutes(router, threadsController)

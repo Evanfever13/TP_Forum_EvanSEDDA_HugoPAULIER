@@ -1,8 +1,8 @@
 package repositories
 
 import (
-	"YaskBackend/models"
 	"YaskBackend/auth"
+	"YaskBackend/models"
 	"database/sql"
 	"fmt"
 	"time"
@@ -65,6 +65,21 @@ func (r *UsersRepository) ReadAll() ([]models.Users, error) {
 func (r *UsersRepository) ReadById(id int) (models.Users, error) {
 	var users models.Users
 	sqlErr := r.db.QueryRow("SELECT id_users, name, email, password, date_creation, id_roles FROM `users` WHERE id_users = ?;", id).
+		Scan(&users.Id, &users.Name, &users.Email, &users.Password, &users.DateCreation, &users.IdRole)
+
+	if sqlErr != nil {
+		if sqlErr == sql.ErrNoRows {
+			return models.Users{}, nil
+		}
+		return models.Users{}, fmt.Errorf(" Erreur récupération utilisateur - Erreur : \n\t %s", sqlErr.Error())
+	}
+
+	return users, nil
+}
+
+func (r *UsersRepository) ReadByEmail(email string) (models.Users, error) {
+	var users models.Users
+	sqlErr := r.db.QueryRow("SELECT id_users, name, email, password, date_creation, id_roles FROM `users` WHERE email = ?;", email).
 		Scan(&users.Id, &users.Name, &users.Email, &users.Password, &users.DateCreation, &users.IdRole)
 
 	if sqlErr != nil {
