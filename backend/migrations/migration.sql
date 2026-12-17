@@ -1,6 +1,4 @@
-USE forum;
-
-INSERT INTO Roles (name) VALUES
+INSERT INTO roles (name) VALUES
 ("Admin"),
 ("User"),
 ("Visitor");
